@@ -27,7 +27,7 @@ peças espalhadas ou sobrepostas.
 | Diagnóstico com peças espalhadas / sobrepostas | 100% / 87,5% |
 | Precisão / revocação (IoU 0,5) | 99,7% / 99,8% |
 | mAP50 / mAP50-95 | 99,5% / 96,4% |
-| Tempo por imagem (Ryzen 7 5700X, sem GPU) | 0,18 s (máximo 0,21 s) |
+| Tempo por imagem (Ryzen 7 5700X, sem GPU) | 0,22 s em média (desvio 0,04 s; máximo 0,62 s) |
 
 Todos os erros de diagnóstico ocorreram com peças sobrepostas. Os detalhes estão em
 [`relatorio_teste.txt`](relatorio_teste.txt), e o resultado de cada

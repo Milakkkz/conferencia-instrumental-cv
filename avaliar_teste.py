@@ -258,7 +258,10 @@ def main():
     pasta_script = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Avalia o modelo final nas fotos de teste.")
     ap.add_argument("modelo", nargs="?", default=os.path.join(pasta_script, "modelo_final.onnx"))
-    ap.add_argument("--pasta", default=os.path.join(pasta_area_de_trabalho(), "fotos_teste"))
+    pasta_padrao = os.path.join(os.path.dirname(pasta_script), "fotos_teste")
+    if not os.path.isdir(pasta_padrao):
+        pasta_padrao = os.path.join(pasta_area_de_trabalho(), "fotos_teste")
+    ap.add_argument("--pasta", default=pasta_padrao)
     ap.add_argument("--conf", type=float, default=0.5, help="limiar de confianca para contar uma peca (padrao 0.5)")
     ap.add_argument("--dedup", type=float, default=0.0,
                     help="IoU para juntar caixas repetidas da mesma peca antes de contar (0 = desligado, padrao)")
@@ -480,7 +483,7 @@ def main():
     tt = np.array(tempos_tot)
     add("7) TEMPO POR FOTO (sem a primeira, de aquecimento)")
     add(f"   Inferencia (pre + rede + pos) .. media {ti.mean():.0f} ms | desvio {ti.std(ddof=1) if len(ti) > 1 else 0:.0f} ms | maximo {ti.max():.0f} ms")
-    add(f"   Total (ler foto + inferencia + comparacao com o checklist) .. media {tt.mean():.0f} ms | maximo {tt.max():.0f} ms")
+    add(f"   Total (ler foto + inferencia + comparacao com o checklist) .. media {tt.mean():.0f} ms | desvio {tt.std(ddof=1) if len(tt) > 1 else 0:.0f} ms | maximo {tt.max():.0f} ms")
     add(f"   Criterio do artigo (< 5 s por imagem): {'ATENDIDO' if tt.max() < 5000 else 'NAO ATENDIDO'}")
     add("")
     add("Arquivos: resultado_por_foto.txt | exemplos\\ (1 foto por situacao) | erros\\ (fotos com diagnostico errado)")

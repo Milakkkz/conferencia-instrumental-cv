@@ -1,5 +1,5 @@
 ﻿RELATORIO DO TESTE - conferencia automatica do Instrumental de Apoio Pequenos Fragmentos
-Data: 16/11/2026 23:05
+Data: 09/12/2026 21:26
 Modelo: modelo_final.onnx | entrada 1024x1024 | provedor CPUExecutionProvider
 Limiar de confianca para contar: 0.5 | juntar caixas repetidas: nao
 Computador: AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD | 16 nucleos logicos | Windows 11
@@ -109,8 +109,8 @@ Fotos avaliadas: 160 | com rotulo de caixas: 160
      1x  pinca_reducao_dentes_14cm -> detectado como instrumento_desconhecido
 
 7) TEMPO POR FOTO (sem a primeira, de aquecimento)
-   Inferencia (pre + rede + pos) .. media 151 ms | desvio 8 ms | maximo 173 ms
-   Total (ler foto + inferencia + comparacao com o checklist) .. media 173 ms | maximo 200 ms
+   Inferencia (pre + rede + pos) .. media 176 ms | desvio 13 ms | maximo 313 ms
+   Total (ler foto + inferencia + comparacao com o checklist) .. media 215 ms | desvio 38 ms | maximo 619 ms
    Criterio do artigo (< 5 s por imagem): ATENDIDO
 
 Arquivos: resultado_por_foto.txt | exemplos\ (1 foto por situacao) | erros\ (fotos com diagnostico errado)
